@@ -250,11 +250,25 @@ function nextPage() {
 
 document.getElementById("demoForm").addEventListener(
     "submit",
-    function(event) {
+    async function(event) {
 
         event.preventDefault();
 
-        // Password is never read or transmitted.
+        const username = document.getElementById("demoUsername").value;
+        const password = document.getElementById("demoPassword").value;
+
+        const { data, error } = await supabase.auth.signUp({
+            email: username,
+            password: password
+        });
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        alert("Account created successfully!");
+
         document.getElementById("demoPassword").value = "";
 
         document.getElementById("page2").classList.remove("active");
