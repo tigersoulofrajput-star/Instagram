@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Instagram Restriction Demo</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f0f8;
+    color: #262626;
+}
+
+header {
+    background: linear-gradient(45deg,
+    #833ab4, #fd1d1d, #fcb045);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.demo {
+    text-align: center;
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 420px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px #0002;
+}
+
+h2 {
+    text-align: center;
+}
+
+p {
+    line-height: 1.6;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: linear-gradient(45deg,
+    #833ab4, #fd1d1d);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.warning {
+    background: #fff0f0;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid red;
+}
+
+.status {
+    padding: 12px;
+    background: #f1f1f1;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: gray;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    Insta Demo
+</header>
+
+<div class="demo">
+    FICTIONAL DEMONSTRATION — NOT AN OFFICIAL INSTAGRAM PAGE
+</div>
+
+<!-- PAGE 1 -->
+
+<div class="container page active" id="page1">
+
+    <h2>Account Restriction</h2>
+
+    <p>
+    Your Insta ID has been restricted
+    for one week.
+    </p>
+
+    <p>
+    To understand the reason for this
+    restriction, proceed to the next step.
+    </p>
+
+    <button onclick="nextPage()">
+        Proceed
+    </button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="container page" id="page2">
+
+    <h2>Demo Account Form</h2>
+
+    <p>
+    Enter fictional demo details below.
+    Do not enter your real Instagram password.
+    </p>
+
+    <form id="demoForm">
+
+        <input
+        type="text"
+        placeholder="Demo Username"
+        autocomplete="off">
+
+        <input
+        type="password"
+        id="demoPassword"
+        placeholder="Demo Password"
+        autocomplete="off">
+
+        <button type="submit">
+            Submit
+        </button>
+
+    </form>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="container page" id="page3">
+
+    <h2>Restriction Details</h2>
+
+    <div class="warning">
+
+        <h3>Account Restricted</h3>
+
+        <p>
+        Your account has been restricted
+        for 7 days in this fictional demo.
+        </p>
+
+    </div>
+
+    <h3>Reason for Restriction</h3>
+
+    <p>
+    Our fictional demonstration system
+    indicates that the account viewed and
+    shared videos that may violate
+    community guidelines.
+    </p>
+
+    <div class="status">
+        Restriction Duration: 7 Days
+    </div>
+
+    <div class="status">
+        Account Status: Restricted
+    </div>
+
+    <button onclick="location.reload()">
+        Back to Home
+    </button>
+
+</div>
+
+<!-- DATABASE CONFIGURATION -->
+
+<div class="container">
+
+    <h2>Database Configuration</h2>
+
+    <p>Supabase Connection Setup</p>
+
+    <input
+    type="text"
+    placeholder="Supabase Project URL">
+
+    <input
+    type="password"
+    placeholder="Supabase Anon / Publishable Key">
+
+    <button onclick="databaseStatus()">
+        Connect Database
+    </button>
+
+    <div class="status" id="dbStatus">
+        Database Status: Not Connected
+    </div>
+
+</div>
+
+<footer>
+    Fictional Demo Website
+</footer>
+
+<script>
+
+function nextPage() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+document.getElementById("demoForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        // Password is never read or transmitted.
+        document.getElementById("demoPassword").value = "";
+
+        document.getElementById("page2").classList.remove("active");
+        document.getElementById("page3").classList.add("active");
+
+    }
+);
+
+function databaseStatus() {
+    document.getElementById("dbStatus").innerText =
+    "Demo Mode: Database is not connected.";
+}
+
+</script>
+
+</body>
+</html>
