@@ -242,7 +242,13 @@ footer {
 </footer>
 
 <script>
+const SUPABASE_URL = "https://ojpapfnpfysxmjkmehcb.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_sS6EIRlALX_WDfTfp48HdQ_uoCwCg2r";
 
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 function nextPage() {
     document.getElementById("page1").classList.remove("active");
     document.getElementById("page2").classList.add("active");
