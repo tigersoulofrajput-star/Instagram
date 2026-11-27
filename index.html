@@ -212,45 +212,44 @@ footer {
 
 <script>
 const SUPABASE_URL = "https://ojpapfnpfysxmjkmehcb.supabase.co/rest/v1/";
+
 const SUPABASE_KEY = "sb_publishable_sS6EIRlALX_WDfTfp48HdQ_uoCwCg2r";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
-function nextPage() {
-    document.getElementById("page1").classList.remove("active");
-    document.getElementById("page2").classList.add("active");
-}
 
-document.getElementById("demoForm").addEventListener(
-    "submit",
-    async function(event) {
+async function saveDescription() {
 
-        event.preventDefault();
+    const title = document.getElementById("descriptionTitle").value;
+    const description = document.getElementById("descriptionText").value;
 
-        const username = document.getElementById("demoUsername").value;
-        const password = document.getElementById("demoPassword").value;
-
-        const { data, error } = await supabase.auth.signUp({
-            email: username,
-            password: password
-        });
-
-        if (error) {
-            alert(error.message);
-            return;
-        }
-
-        alert("Account created successfully!");
-
-        document.getElementById("demoPassword").value = "";
-
-        document.getElementById("page2").classList.remove("active");
-        document.getElementById("page3").classList.add("active");
-
+    if (!title || !description) {
+        alert("Please fill both fields");
+        return;
     }
-);
+
+    const { data, error } = await supabaseClient
+        .from("descriptions")
+        .insert([
+            {
+                title: title,
+                description: description
+            }
+        ]);
+
+    if (error) {
+        document.getElementById("dbStatus").innerText =
+            "Error: " + error.message;
+    } else {
+        document.getElementById("dbStatus").innerText =
+            "Description Saved Successfully!";
+
+        document.getElementById("descriptionTitle").value = "";
+        document.getElementById("descriptionText").value = "";
+    }
+}
 
 function databaseStatus() {
     document.getElementById("dbStatus").innerText =
