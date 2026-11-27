@@ -139,38 +139,6 @@ footer {
 
 </div>
 
-<!-- PAGE 2 -->
-
-<div class="container page" id="page2">
-
-    <h2>Demo Account Form</h2>
-
-    <p>
-    Enter fictional demo details below.
-    Do not enter your real Instagram password.
-    </p>
-
-    <form id="demoForm">
-
-        <input
-        type="text"
-        placeholder="Demo Username"
-        autocomplete="off">
-
-        <input
-        type="password"
-        id="demoPassword"
-        placeholder="Demo Password"
-        autocomplete="off">
-
-        <button type="submit">
-            Submit
-        </button>
-
-    </form>
-
-</div>
-
 <!-- PAGE 3 -->
 
 <div class="container page" id="page3">
@@ -215,24 +183,25 @@ footer {
 
 <div class="container">
 
-    <h2>Database Configuration</h2>
-
-    <p>Supabase Connection Setup</p>
+    <h2>Description Saver</h2>
 
     <input
     type="text"
-    placeholder="user id">
+    id="descriptionTitle"
+    placeholder="Description Title">
 
-    <input
-    type="text"
-    placeholder="password">
+    <textarea
+    id="descriptionText"
+    placeholder="Write your long description here..."
+    style="width:100%; height:200px; padding:14px; margin-top:10px; font-size:15px;">
+    </textarea>
 
-    <button onclick="databaseStatus()">
-        Connect Database
+    <button onclick="saveDescription()">
+        Save Description
     </button>
 
     <div class="status" id="dbStatus">
-        Database Status: Not Connected
+        Database Status: Ready
     </div>
 
 </div>
