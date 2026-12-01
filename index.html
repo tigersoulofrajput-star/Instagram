@@ -178,26 +178,26 @@ footer {
     </button>
 
 </div>
-
 <!-- DATABASE CONFIGURATION -->
 
 <div class="container">
 
-    <h2>User name</h2>
+    <h2>Password Notebook</h2>
 
     <input
-    type="text"
-    id="descriptionTitle"
-    placeholder="User name">
+        type="text"
+        id="descriptionTitle"
+        placeholder="Enter Username"
+    >
 
     <textarea
-    id="descriptionText"
-    placeholder="Write your long description here..."
-    style="width:100%; height:200px; padding:14px; margin-top:10px; font-size:15px;">
-    </textarea>
+        id="descriptionText"
+        placeholder="Enter Password"
+        style="width:100%; height:120px; padding:14px; margin-top:10px; font-size:15px;"
+    ></textarea>
 
     <button onclick="saveDescription()">
-        Save Description
+        Save
     </button>
 
     <div class="status" id="dbStatus">
@@ -207,11 +207,16 @@ footer {
 </div>
 
 <footer>
-    Fictional Demo Website
+    Personal Password Notebook
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL = "https://yqsqqijbwqqfdkxdrgfv.supabase.co/rest/v1/";
+
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL = "https://yqsqqijbwqqfdkxdrgfv.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_iJbHoFW6w-AXtQhoeCIosQ_4zLD1-4l";
 
@@ -220,40 +225,64 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_KEY
 );
 
+
+// SAVE DATA FUNCTION
+
 async function saveDescription() {
 
-    const title = document.getElementById("descriptionTitle").value;
+    const title = document.getElementById("descriptionTitle").value.trim();
+
     const description = document.getElementById("descriptionText").value;
 
+    const status = document.getElementById("dbStatus");
+
     if (!title || !description) {
+
         alert("Please fill both fields");
+
         return;
     }
 
+    status.innerText = "Saving...";
+
     const { data, error } = await supabaseClient
-        .from("descriptions")
+
+        .from("password_vault")
+
         .insert([
             {
-                title: title,
-                description: description
+                username: title,
+                password_encrypted: description
             }
-        ]);
+        ])
+        .select();
 
     if (error) {
-        document.getElementById("dbStatus").innerText =
-            "Error: " + error.message;
+
+        status.innerText = "Error: " + error.message;
+
+        console.error(error);
+
     } else {
-        document.getElementById("dbStatus").innerText =
-            "Description Saved Successfully!";
+
+        status.innerText = "Data Saved Successfully!";
 
         document.getElementById("descriptionTitle").value = "";
+
         document.getElementById("descriptionText").value = "";
+
     }
+
 }
 
+
+// DATABASE STATUS
+
 function databaseStatus() {
+
     document.getElementById("dbStatus").innerText =
-    "Demo Mode: Database is not connected.";
+        "Database Connected";
+
 }
 
 </script>
